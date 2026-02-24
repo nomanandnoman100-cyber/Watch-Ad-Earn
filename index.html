@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watch Ad & Earn</title>
+
+<!-- Monetag SDK (ONLY ONE TIME) -->
+<script src="https://libtl.com/sdk.js"
+        data-zone="10642853"
+        data-sdk="show_10642853">
+</script>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+    text-align:center;
+}
+
+.container{
+    margin-top:100px;
+}
+
+.balance-box{
+    font-size:22px;
+    margin-bottom:30px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:linear-gradient(45deg,#00f5ff,#008cff);
+    color:white;
+    box-shadow:0 0 20px rgba(0,255,255,0.6);
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="balance-box">
+        Balance: <span id="balance">0</span> Coins
+    </div>
+
+    <button onclick="watchAd()">Watch Ad & Earn</button>
+
+</div>
+
+<script>
+let userBalance = parseInt(localStorage.getItem("balance")) || 0;
+let adRunning = false;
+
+function updateBalance(){
+    document.getElementById("balance").innerText = userBalance;
+    localStorage.setItem("balance", userBalance);
+}
+
+function watchAd(){
+
+    if(adRunning) return;
+    adRunning = true;
+
+    if (typeof show_10642853 !== "undefined") {
+
+        show_10642853();
+
+        // 3 সেকেন্ড পর 16 কয়েন যোগ
+        setTimeout(function(){
+            userBalance += 16;
+            updateBalance();
+            alert("You earned 16 Coins!");
+            adRunning = false;
+        }, 3000);
+
+    } else {
+        alert("Ad not loaded yet");
+        adRunning = false;
+    }
+}
+
+window.onload = updateBalance;
+</script>
+
+</body>
+  </html>
